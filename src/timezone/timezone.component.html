@@ -1,0 +1,23 @@
+<!-- timezone.component.html -->
+<div class="timezone-container">
+  <h2>European Time Zone Clock</h2>
+
+  <label for="timezone">Select Time Zone:</label>
+  <select
+    id="timezone"
+    [(ngModel)]="selectedTimeZone"
+    (change)="onTimeZoneChange()"
+  >
+    <option
+      *ngFor="let zone of europeanTimeZones"
+      [value]="zone.zoneName"
+    >
+      {{ zone.zoneName }}
+    </option>
+  </select>
+
+  <div class="time-display" *ngIf="currentTime">
+    <h3>Current Time:</h3>
+    <p>{{ currentTime }}</p>
+  </div>
+</div>
